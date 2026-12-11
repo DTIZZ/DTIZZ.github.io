@@ -1,0 +1,12 @@
+[
+  {
+    "relation": ["delegate_permission/common.handle_all_urls"],
+    "target": {
+      "namespace": "android_app",
+      "package_name": "com.dtizz.theaudiobook",
+      "sha256_cert_fingerprints": [
+        "B8:26:A3:AD:10:53:34:FA:1D:86:E6:9B:ED:38:9C:FD:90:B5:CC:C2:F5:0B:D6:FC:9B:3B:7D:2A:B3:B3:21:F6"
+      ]
+    }
+  }
+]

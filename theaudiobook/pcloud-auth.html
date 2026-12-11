@@ -1,0 +1,42 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="referrer" content="no-referrer">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; style-src 'unsafe-inline'; script-src 'sha256-tPgHbhZG428iQaeSZGEco0vGUxhcSKg8Rxr+ohzYx3k='; base-uri 'none'; form-action 'none'">
+<title>The Audiobook – pCloud sign-in</title>
+<style>
+  body { font-family: system-ui, sans-serif; background: #F2FAFD; color: #0B1A20; margin: 0; padding: 32px 20px; text-align: center; }
+  .card { max-width: 420px; margin: 40px auto; background: #fff; border: 3px solid #0B1A20; border-radius: 18px; padding: 24px; box-shadow: 6px 6px 0 #0B1A20; }
+  a.btn { display: inline-block; margin-top: 16px; padding: 12px 20px; background: #0B1A20; color: #D8E46A; border-radius: 12px; font-weight: 700; text-decoration: none; }
+</style>
+</head>
+<body>
+<div class="card">
+  <h1>The Audiobook</h1>
+  <p id="msg">Returning to the app to finish signing in to pCloud&hellip;</p>
+  <a id="open" class="btn" href="#" hidden>Open The Audiobook</a>
+  <noscript><p>Turn on JavaScript, or start the sign-in again from the app.</p></noscript>
+</div>
+<script>
+(function () {
+  // pCloud puts the sign-in result after '#'. That part never reaches this web server.
+  var result = window.location.hash.replace(/^#/, '') || window.location.search.replace(/^\?/, '');
+  // Remove it from the address bar and history straight away.
+  history.replaceState(null, '', window.location.pathname);
+  if (!result) {
+    document.getElementById('msg').textContent = 'Nothing to pass back. Start the sign-in again from The Audiobook app.';
+    return;
+  }
+  // An Android intent link naming the app's package: only The Audiobook can receive it.
+  var target = 'intent://dtizz.github.io/theaudiobook/pcloud-auth?' + result +
+    '#Intent;scheme=https;package=com.dtizz.theaudiobook;end';
+  var link = document.getElementById('open');
+  link.href = target;
+  link.hidden = false;
+  window.location.replace(target);
+})();
+</script>
+</body>
+</html>
